@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fairdeckt – Fairsteck dich.</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #000000;
+      color: #FFFFFF;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      overflow: hidden;
+    }
+
+    /* Countdown */
+    #countdown-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    #countdown-stage.visible {
+      opacity: 1;
+    }
+    .count-number {
+      font-size: clamp(5rem, 22vw, 8.5rem);
+      font-weight: 200;
+      letter-spacing: 0.05em;
+      line-height: 1;
+    }
+
+    /* Finale */
+    #final-stage {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+      width: 100%;
+    }
+    #final-stage.visible {
+      opacity: 1;
+    }
+    .logo-container {
+      max-width: 600px;
+      width: 100%;
+      margin: 0 auto 20px auto;
+    }
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: contrast(1.1) brightness(0.95);
+      mix-blend-mode: screen;
+    }
+    h1 {
+      font-size: clamp(1.2rem, 5vw, 1.85rem);
+      font-weight: 300;
+      letter-spacing: 0.16em;
+      color: #FFFFFF;
+      margin-top: 8px;
+      margin-bottom: 36px;
+      white-space: nowrap;
+    }
+    .replay-btn {
+      background: none;
+      border: none;
+      color: #555555;
+      font-family: inherit;
+      font-size: 0.65rem;
+      font-weight: 300;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-bottom: 24px;
+      transition: color 0.3s ease;
+    }
+    .replay-btn:hover {
+      color: #9E9E9E;
+    }
+    .footer-line {
+      font-size: 0.68rem;
+      font-weight: 300;
+      letter-spacing: 0.28em;
+      color: #777777;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 3 - 2 - 1 -->
+  <div id="countdown-stage">
+    <div id="count-number" class="count-number">3</div>
+  </div>
+
+  <!-- Finale Ansicht -->
+  <div id="final-stage">
+    <div class="logo-container">
+      <a href="https://fairmeer.de" aria-label="Zurück zu Fairmeer">
+        <img src="Fairdeckt_landing_Page.gif" alt="Fairdeckt – Vermeer Motiv">
+      </a>
+    </div>
+    <h1>Fairsteck dich.</h1>
+    <button class="replay-btn" id="replay-btn" type="button">↻ Nochmal</button>
+    <p class="footer-line">Datenschutz by Design · Fairmeer</p>
+  </div>
+
+  <script>
+    const numbers = ["3", "2", "1"];
+    const stage = document.getElementById("countdown-stage");
+    const numEl = document.getElementById("count-number");
+    const finalStage = document.getElementById("final-stage");
+    const replayBtn = document.getElementById("replay-btn");
+
+    function runCountdown(index = 0) {
+      if (index === 0) {
+        finalStage.classList.remove("visible");
+        finalStage.style.display = "none";
+        stage.style.display = "flex";
+      }
+
+      if (index >= numbers.length) {
+        stage.style.display = "none";
+        finalStage.style.display = "flex";
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => finalStage.classList.add("visible"));
+        });
+        return;
+      }
+
+      numEl.textContent = numbers[index];
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => stage.classList.add("visible"));
+      });
+
+      setTimeout(() => {
+        stage.classList.remove("visible");
+        setTimeout(() => runCountdown(index + 1), 400);
+      }, 900);
+    }
+
+    replayBtn.addEventListener("click", () => runCountdown(0));
+    runCountdown(0);
+  </script>
+</body>
+</html>
