@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fairdeckt – Fairsteck dich.</title>
+  <title>Fairdeckt – Fairsteck dich!</title>
   <style>
     * {
       margin: 0;
@@ -31,13 +31,13 @@
       align-items: center;
       justify-content: center;
       opacity: 0;
-      transition: opacity 0.4s ease;
+      transition: opacity 0.55s ease;
     }
     #countdown-stage.visible {
       opacity: 1;
     }
     .count-number {
-      font-size: clamp(5rem, 22vw, 8.5rem);
+      font-size: clamp(6rem, 26vw, 11rem);
       font-weight: 200;
       letter-spacing: 0.05em;
       line-height: 1;
@@ -50,16 +50,16 @@
       align-items: center;
       justify-content: center;
       opacity: 0;
-      transition: opacity 0.9s ease;
+      transition: opacity 1s ease;
       width: 100%;
     }
     #final-stage.visible {
       opacity: 1;
     }
     .logo-container {
-      max-width: 600px;
+      max-width: 780px;
       width: 100%;
-      margin: 0 auto 20px auto;
+      margin: 0 auto 24px auto;
     }
     img {
       width: 100%;
@@ -69,35 +69,19 @@
       mix-blend-mode: screen;
     }
     h1 {
-      font-size: clamp(1.2rem, 5vw, 1.85rem);
+      font-size: clamp(1.6rem, 6vw, 2.5rem);
       font-weight: 300;
       letter-spacing: 0.16em;
       color: #FFFFFF;
       margin-top: 8px;
-      margin-bottom: 36px;
+      margin-bottom: 44px;
       white-space: nowrap;
     }
-    .replay-btn {
-      background: none;
-      border: none;
-      color: #555555;
-      font-family: inherit;
-      font-size: 0.65rem;
-      font-weight: 300;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      cursor: pointer;
-      margin-bottom: 24px;
-      transition: color 0.3s ease;
-    }
-    .replay-btn:hover {
-      color: #9E9E9E;
-    }
     .footer-line {
-      font-size: 0.68rem;
+      font-size: 0.82rem;
       font-weight: 300;
-      letter-spacing: 0.28em;
-      color: #777777;
+      letter-spacing: 0.26em;
+      color: #B5B5B5;
       text-transform: uppercase;
     }
   </style>
@@ -116,8 +100,7 @@
         <img src="Fairdeckt_landing_Page.gif" alt="Fairdeckt – Vermeer Motiv">
       </a>
     </div>
-    <h1>Fairsteck dich.</h1>
-    <button class="replay-btn" id="replay-btn" type="button">↻ Nochmal</button>
+    <h1>Fairsteck dich!</h1>
     <p class="footer-line">Datenschutz by Design · Fairmeer</p>
   </div>
 
@@ -126,15 +109,8 @@
     const stage = document.getElementById("countdown-stage");
     const numEl = document.getElementById("count-number");
     const finalStage = document.getElementById("final-stage");
-    const replayBtn = document.getElementById("replay-btn");
 
     function runCountdown(index = 0) {
-      if (index === 0) {
-        finalStage.classList.remove("visible");
-        finalStage.style.display = "none";
-        stage.style.display = "flex";
-      }
-
       if (index >= numbers.length) {
         stage.style.display = "none";
         finalStage.style.display = "flex";
@@ -151,11 +127,10 @@
 
       setTimeout(() => {
         stage.classList.remove("visible");
-        setTimeout(() => runCountdown(index + 1), 400);
-      }, 900);
+        setTimeout(() => runCountdown(index + 1), 550);
+      }, 1300);
     }
 
-    replayBtn.addEventListener("click", () => runCountdown(0));
     runCountdown(0);
   </script>
 </body>
